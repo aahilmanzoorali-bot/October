@@ -1,0 +1,41 @@
+{
+  "name": "october-ai-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OCTOBER Windows desktop AI assistant",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ai.october.desktop",
+    "productName": "OCTOBER",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "static/**/*",
+      "app.py",
+      "requirements.txt",
+      "package.json",
+      "README.md",
+      "CODEX-LOCAL.md"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "OCTOBER-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
